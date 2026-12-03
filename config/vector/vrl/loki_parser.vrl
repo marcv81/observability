@@ -6,7 +6,7 @@
 del(.metadata.loki.msg)
 
 t = parse_timestamp!(.metadata.loki.ts, format: "%+")
-.timestamp = to_unix_timestamp(t, "nanoseconds")
+.timestamp = to_unix_timestamp!(t, "nanoseconds")
 del(.metadata.loki.ts)
 
 row = get_enrichment_table_record!(

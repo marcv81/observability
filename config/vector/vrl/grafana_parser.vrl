@@ -6,7 +6,7 @@
 del(.metadata.grafana.msg)
 
 t = parse_timestamp!(.metadata.grafana.t, format: "%+")
-.timestamp = to_unix_timestamp(t, "nanoseconds")
+.timestamp = to_unix_timestamp!(t, "nanoseconds")
 del(.metadata.grafana.t)
 
 row = get_enrichment_table_record!(
